@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { FONT } from "../../fonts";
 
 const COLORS = {
   bg: "#F5F0E8",
@@ -20,12 +21,6 @@ const COLORS = {
   mantissaFaint: "#C8E0D0",
   gridLine: "#D5CFC3",
   annotationLine: "#B0A898",
-};
-
-const FONT = {
-  mono: "'DM Mono', 'Courier New', monospace",
-  serif: "'Instrument Serif', 'Georgia', serif",
-  display: "'DM Mono', monospace",
 };
 
 // IEEE 754 single precision helpers
@@ -122,7 +117,7 @@ function AnnotationLine({ x1, y1, x2, y2, label, labelX, labelY, dashed }) {
         <text
           x={labelX || x2} y={labelY || y2}
           fill={COLORS.inkLight}
-          fontFamily={FONT.mono}
+          fontFamily={FONT.text}
           fontSize={10}
           textAnchor="middle"
         >
@@ -143,19 +138,20 @@ function SectionHeader({ number, title }) {
       marginTop: 48,
     }}>
       <span style={{
-        fontFamily: FONT.mono,
+        fontFamily: FONT.text,
         fontSize: 13,
         color: COLORS.inkFaint,
-        letterSpacing: 1,
+        fontWeight: 500,
+        fontVariantNumeric: "tabular-nums",
       }}>{number}</span>
       <h2 style={{
-        fontFamily: FONT.serif,
-        fontSize: 28,
-        fontWeight: 400,
+        fontFamily: FONT.display,
+        fontSize: 24,
+        fontWeight: 700,
         color: COLORS.ink,
         margin: 0,
-        fontStyle: "italic",
-        letterSpacing: -0.5,
+        lineHeight: 1.2,
+        letterSpacing: "-0.015em",
       }}>{title}</h2>
     </div>
   );
@@ -237,7 +233,7 @@ function NumberLineViz({ currentValue }) {
             <line x1={x2} y1={bracketY} x2={x2} y2={bracketY + 5}
               stroke={COLORS.exponentLight} strokeWidth={1} />
             <text x={(x1 + x2) / 2} y={bracketY - 5}
-              fill={COLORS.exponentLight} fontFamily={FONT.mono} fontSize={9}
+              fill={COLORS.exponentLight} fontFamily={FONT.text} fontSize={10}
               textAnchor="middle">
               {`2²³ values`}
             </text>
@@ -262,14 +258,14 @@ function NumberLineViz({ currentValue }) {
 
       {/* Arrow at far left */}
       <text x={margin.left - 8} y={lineY + 4}
-        fill={COLORS.ink} fontFamily={FONT.serif} fontSize={14}
+        fill={COLORS.ink} fontFamily={FONT.mono} fontSize={11}
         textAnchor="end">0</text>
 
       {/* Label */}
       <text x={width / 2} y={height - 4}
-        fill={COLORS.inkFaint} fontFamily={FONT.mono} fontSize={9}
-        textAnchor="middle" letterSpacing={1}>
-        REPRESENTABLE FLOATS IN [0, 4] — NOTICE THE GAPS WIDENING
+        fill={COLORS.inkFaint} fontFamily={FONT.text} fontSize={11}
+        textAnchor="middle">
+        Representable floats in [0, 4] — notice the gaps widening
       </text>
     </svg>
   );
@@ -295,7 +291,7 @@ function FormulaDisplay({ sign, exponent, mantissa }) {
       alignItems: "center",
       justifyContent: "center",
       gap: 8,
-      fontFamily: FONT.serif,
+      fontFamily: FONT.text,
       fontSize: 20,
       color: COLORS.ink,
       padding: "20px 0",
@@ -416,9 +412,9 @@ function PrecisionDiagram() {
         </marker>
       </defs>
       <text x={width / 2} y={startY + barHeight + 66}
-        fill={COLORS.inkFaint} fontFamily={FONT.mono} fontSize={9}
-        textAnchor="middle" letterSpacing={1.5}>
-        GAPS DOUBLE WITH EACH POWER OF 2
+        fill={COLORS.inkFaint} fontFamily={FONT.text} fontSize={11}
+        textAnchor="middle">
+        Gaps double with each power of 2
       </text>
     </svg>
   );
@@ -465,30 +461,28 @@ export default function FloatingPointIllustration() {
           marginBottom: 8,
         }}>
           <div style={{
-            fontFamily: FONT.mono,
-            fontSize: 11,
+            fontFamily: FONT.text,
+            fontSize: 13,
             color: COLORS.inkFaint,
-            letterSpacing: 2,
-            textTransform: "uppercase",
+            fontWeight: 500,
             marginBottom: 12,
           }}>
             Chapter 03 — Numbers
           </div>
           <h1 style={{
-            fontFamily: FONT.serif,
-            fontSize: 42,
-            fontWeight: 400,
+            fontFamily: FONT.display,
+            fontSize: 38,
+            fontWeight: 700,
             color: COLORS.ink,
             margin: 0,
-            lineHeight: 1.1,
-            fontStyle: "italic",
-            letterSpacing: -1,
+            lineHeight: 1.12,
+            letterSpacing: "-0.02em",
           }}>
             How Floating Point Works
           </h1>
           <p style={{
-            fontFamily: FONT.serif,
-            fontSize: 18,
+            fontFamily: FONT.text,
+            fontSize: 17,
             color: COLORS.inkLight,
             marginTop: 12,
             lineHeight: 1.6,
@@ -503,29 +497,28 @@ export default function FloatingPointIllustration() {
         <SectionHeader number="01" title="The Anatomy of a Float" />
 
         <p style={{
-          fontFamily: FONT.serif,
+          fontFamily: FONT.text,
           fontSize: 16,
           color: COLORS.inkLight,
           lineHeight: 1.7,
           marginBottom: 24,
         }}>
           A 32-bit floating point number is split into three fields. The{" "}
-          <span style={{ color: COLORS.sign, fontWeight: 500, fontFamily: FONT.mono, fontSize: 14 }}>sign bit</span>{" "}
+          <span style={{ color: COLORS.sign, fontWeight: 600 }}>sign bit</span>{" "}
           determines positive or negative. The{" "}
-          <span style={{ color: COLORS.exponent, fontWeight: 500, fontFamily: FONT.mono, fontSize: 14 }}>exponent</span>{" "}
+          <span style={{ color: COLORS.exponent, fontWeight: 600 }}>exponent</span>{" "}
           sets the scale — how big or small the number is. And the{" "}
-          <span style={{ color: COLORS.mantissa, fontWeight: 500, fontFamily: FONT.mono, fontSize: 14 }}>mantissa</span>{" "}
+          <span style={{ color: COLORS.mantissa, fontWeight: 600 }}>mantissa</span>{" "}
           (or significand) holds the precision — the actual digits of the number.
         </p>
 
         <p style={{
-          fontFamily: FONT.mono,
-          fontSize: 11,
+          fontFamily: FONT.text,
+          fontSize: 13,
           color: COLORS.inkFaint,
           marginBottom: 8,
-          letterSpacing: 1,
         }}>
-          CLICK ANY BIT TO TOGGLE IT
+          Click any bit to toggle it
         </p>
 
         {/* Bit display */}
@@ -540,30 +533,27 @@ export default function FloatingPointIllustration() {
             <div style={{
               width: 28,
               textAlign: "center",
-              fontFamily: FONT.mono,
-              fontSize: 9,
+              fontFamily: FONT.text,
+              fontSize: 11,
               color: COLORS.sign,
-              fontWeight: 500,
-              letterSpacing: 0.5,
+              fontWeight: 600,
             }}>S</div>
             <div style={{
               width: 28 * 8,
               textAlign: "center",
-              fontFamily: FONT.mono,
-              fontSize: 9,
+              fontFamily: FONT.text,
+              fontSize: 11,
               color: COLORS.exponent,
-              fontWeight: 500,
-              letterSpacing: 0.5,
-            }}>EXPONENT</div>
+              fontWeight: 600,
+            }}>Exponent</div>
             <div style={{
               width: 28 * 23,
               textAlign: "center",
-              fontFamily: FONT.mono,
-              fontSize: 9,
+              fontFamily: FONT.text,
+              fontSize: 11,
               color: COLORS.mantissa,
-              fontWeight: 500,
-              letterSpacing: 0.5,
-            }}>MANTISSA (SIGNIFICAND)</div>
+              fontWeight: 600,
+            }}>Mantissa (significand)</div>
           </div>
 
           {/* Bits */}
@@ -635,11 +625,10 @@ export default function FloatingPointIllustration() {
             borderTop: `1px solid ${COLORS.gridLine}`,
           }}>
             <span style={{
-              fontFamily: FONT.mono,
-              fontSize: 11,
+              fontFamily: FONT.text,
+              fontSize: 13,
               color: COLORS.inkFaint,
-              letterSpacing: 1,
-            }}>DECIMAL VALUE: </span>
+            }}>Decimal value: </span>
             <span style={{
               fontFamily: FONT.mono,
               fontSize: 22,
@@ -687,7 +676,7 @@ export default function FloatingPointIllustration() {
         <SectionHeader number="02" title="Where Do Floats Live?" />
 
         <p style={{
-          fontFamily: FONT.serif,
+          fontFamily: FONT.text,
           fontSize: 16,
           color: COLORS.inkLight,
           lineHeight: 1.7,
@@ -710,12 +699,11 @@ export default function FloatingPointIllustration() {
         </div>
 
         <p style={{
-          fontFamily: FONT.mono,
-          fontSize: 10,
+          fontFamily: FONT.text,
+          fontSize: 12,
           color: COLORS.inkFaint,
           textAlign: "center",
           marginBottom: 8,
-          letterSpacing: 0.5,
         }}>
           Toggle the bits above — the red dot shows where your number falls
         </p>
@@ -724,7 +712,7 @@ export default function FloatingPointIllustration() {
         <SectionHeader number="03" title="The Precision Trade-off" />
 
         <p style={{
-          fontFamily: FONT.serif,
+          fontFamily: FONT.text,
           fontSize: 16,
           color: COLORS.inkLight,
           lineHeight: 1.7,
@@ -750,7 +738,7 @@ export default function FloatingPointIllustration() {
         <SectionHeader number="04" title="Why 0.1 + 0.2 ≠ 0.3" />
 
         <p style={{
-          fontFamily: FONT.serif,
+          fontFamily: FONT.text,
           fontSize: 16,
           color: COLORS.inkLight,
           lineHeight: 1.7,
@@ -811,20 +799,18 @@ export default function FloatingPointIllustration() {
           alignItems: "center",
         }}>
           <span style={{
-            fontFamily: FONT.mono,
-            fontSize: 10,
+            fontFamily: FONT.text,
+            fontSize: 12,
             color: COLORS.inkFaint,
-            letterSpacing: 1,
           }}>
-            IEEE 754 SINGLE PRECISION
+            IEEE 754 single precision
           </span>
           <span style={{
-            fontFamily: FONT.mono,
-            fontSize: 10,
+            fontFamily: FONT.text,
+            fontSize: 12,
             color: COLORS.inkFaint,
-            letterSpacing: 1,
           }}>
-            32 BITS
+            32 bits
           </span>
         </div>
       </div>

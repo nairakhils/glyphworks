@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Routes, Route, useParams, Link } from "react-router-dom";
 import Gallery from "./pages/Gallery";
 import visualizations from "./visualizations/registry";
+import { FONT } from "./fonts";
 
 function VisualizationPage() {
   const { slug } = useParams();
@@ -9,7 +10,7 @@ function VisualizationPage() {
 
   if (!viz) {
     return (
-      <div style={{ padding: 40, fontFamily: "'DM Mono', monospace", color: "#3A4A5C" }}>
+      <div style={{ padding: 40, fontFamily: FONT.text, color: "#3A4A5C" }}>
         <p>Visualization not found.</p>
         <Link to="/" style={{ color: "#2B5F8E" }}>← Back to gallery</Link>
       </div>
