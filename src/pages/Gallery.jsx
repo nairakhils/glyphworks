@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import visualizations from "../visualizations/registry";
+import { FONT } from "../fonts";
 
 const COLORS = {
   bg: "#F5F0E8",
@@ -12,11 +13,6 @@ const COLORS = {
   gridLine: "#D5CFC3",
 };
 
-const FONT = {
-  mono: "'DM Mono', 'Courier New', monospace",
-  serif: "'Instrument Serif', 'Georgia', serif",
-};
-
 export default function Gallery() {
   return (
     <div style={{ backgroundColor: COLORS.bg, minHeight: "100vh", padding: "60px 0" }}>
@@ -24,30 +20,28 @@ export default function Gallery() {
         {/* Header */}
         <div style={{ marginBottom: 48 }}>
           <div style={{
-            fontFamily: FONT.mono,
-            fontSize: 11,
+            fontFamily: FONT.text,
+            fontSize: 13,
+            fontWeight: 500,
             color: COLORS.inkFaint,
-            letterSpacing: 2,
-            textTransform: "uppercase",
             marginBottom: 12,
           }}>
             Glyphwork
           </div>
           <h1 style={{
-            fontFamily: FONT.serif,
-            fontSize: 42,
-            fontWeight: 400,
+            fontFamily: FONT.display,
+            fontSize: 38,
+            fontWeight: 700,
             color: COLORS.ink,
             margin: 0,
-            lineHeight: 1.1,
-            fontStyle: "italic",
-            letterSpacing: -1,
+            lineHeight: 1.12,
+            letterSpacing: "-0.02em",
           }}>
             Interactive Visualizations
           </h1>
           <p style={{
-            fontFamily: FONT.serif,
-            fontSize: 18,
+            fontFamily: FONT.text,
+            fontSize: 17,
             color: COLORS.inkLight,
             marginTop: 12,
             lineHeight: 1.6,
@@ -86,28 +80,27 @@ export default function Gallery() {
                 }}
               >
                 <div style={{
-                  fontFamily: FONT.mono,
-                  fontSize: 10,
+                  fontFamily: FONT.text,
+                  fontSize: 13,
+                  fontWeight: 500,
                   color: COLORS.inkFaint,
-                  letterSpacing: 1.5,
-                  textTransform: "uppercase",
                   marginBottom: 8,
                 }}>
                   {viz.chapter}
                 </div>
                 <div style={{
-                  fontFamily: FONT.serif,
-                  fontSize: 26,
-                  fontWeight: 400,
+                  fontFamily: FONT.display,
+                  fontSize: 22,
+                  fontWeight: 700,
                   color: COLORS.ink,
-                  fontStyle: "italic",
-                  letterSpacing: -0.5,
+                  lineHeight: 1.2,
+                  letterSpacing: "-0.015em",
                   marginBottom: 6,
                 }}>
                   {viz.title}
                 </div>
                 <div style={{
-                  fontFamily: FONT.serif,
+                  fontFamily: FONT.text,
                   fontSize: 15,
                   color: COLORS.inkLight,
                   lineHeight: 1.5,
@@ -115,11 +108,11 @@ export default function Gallery() {
                   {viz.subtitle}
                 </div>
                 <div style={{
-                  fontFamily: FONT.mono,
-                  fontSize: 11,
+                  fontFamily: FONT.text,
+                  fontSize: 14,
+                  fontWeight: 500,
                   color: COLORS.blue,
                   marginTop: 16,
-                  letterSpacing: 0.5,
                 }}>
                   Explore →
                 </div>
